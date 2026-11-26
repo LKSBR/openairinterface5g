@@ -339,9 +339,10 @@ static void nr_generate_csi_rs_gNB(PHY_VARS_gNB *gNB, int slot, const nfapi_nr_d
     }
   }
 
+  // rotate the antennas the CSI-RS was mapped to: they start at ant_port_offset, not at antenna 0
   apply_nr_rotation_TX_masked(&gNB->frame_parms,
-                              gNB->common_vars.txdataF,
-                              min(mapping_parms.ports, gNB->gNB_config.carrier_config.num_tx_ant.value),
+                              gNB->common_vars.txdataF + ant_port_offset,
+                              min(mapping_parms.ports, gNB->gNB_config.carrier_config.num_tx_ant.value - ant_port_offset),
                               gNB->frame_parms.symbol_rotation[0],
                               slot,
                               &local_phase_comp_prb_mask[0][0],
