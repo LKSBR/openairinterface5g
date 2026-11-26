@@ -297,7 +297,7 @@ static void nr_generate_csi_rs_gNB(PHY_VARS_gNB *gNB, int slot, const nfapi_nr_d
                         csi_params->param_v4.numSpatialStreamIndices > 0 ? csi_params->param_v4.spatialStreamIndices[0] : 0);
   const int group_sz = get_cdm_group_size(csi_params->cdm_type);
   const uint16_t start_port = mapping_parms.j[0] * group_sz; // Start port of this CSI config
-  const uint16_t num_ports = mapping_parms.size * group_sz;
+  const uint16_t num_ports = mapping_parms.ports; // ports of this resource, TS 38.211 Table 7.4.1.5.3-1
   beam_index_allocation(beam_id,
                         ant_port_offset + start_port,
                         num_ports,
